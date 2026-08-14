@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="収入と支出を管理できるシンプルな家計簿アプリ"
+    >
+
+    <title>Kakeibo - 家計簿</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- =========================
+         Header
+    ========================== -->
+
+    <header class="header">
+
+        <div class="header-inner">
+
+            <div>
+                <h1>Kakeibo</h1>
+                <p>かんたん家計簿</p>
+            </div>
+
+            <button
+                id="themeButton"
+                class="icon-button"
+                type="button"
+                aria-label="テーマ変更"
+            >
+                🌙
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <main class="container">
+
+
+        <!-- =========================
+             Month Control
+        ========================== -->
+
+        <section class="month-control">
+
+            <button
+                id="previousMonth"
+                class="month-button"
+                type="button"
+            >
+                ←
+            </button>
+
+            <div>
+
+                <p class="month-label">
+                    表示月
+                </p>
+
+                <h2 id="currentMonth">
+                    2026年8月
+                </h2>
+
+            </div>
+
+            <button
+                id="nextMonth"
+                class="month-button"
+                type="button"
+            >
+                →
+            </button>
+
+        </section>
+
+
+        <!-- =========================
+             Summary
+        ========================== -->
+
+        <section class="summary-grid">
+
+            <div class="summary-card income-card">
+
+                <p>収入</p>
+
+                <h2 id="incomeTotal">
+                    ¥0
+                </h2>
+
+            </div>
+
+
+            <div class="summary-card expense-card">
+
+                <p>支出</p>
+
+                <h2 id="expenseTotal">
+                    ¥0
+                </h2>
+
+            </div>
+
+
+            <div class="summary-card balance-card">
+
+                <p>残高</p>
+
+                <h2 id="balanceTotal">
+                    ¥0
+                </h2>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             Budget
+        ========================== -->
+
+        <section class="budget-section">
+
+            <div class="section-title-row">
+
+                <h2>今月の予算</h2>
+
+                <button
+                    id="setBudgetButton"
+                    class="small-button"
+                    type="button"
+                >
+                    予算を設定
+                </button>
+
+            </div>
+
+
+            <div class="budget-info">
+
+                <div>
+
+                    <span>予算</span>
+
+                    <strong id="budgetAmount">
+                        ¥0
+                    </strong>
+
+                </div>
+
+
+                <div>
+
+                    <span>残り</span>
+
+                    <strong id="budgetRemaining">
+                        ¥0
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="progress-background">
+
+                <div
+                    id="budgetProgress"
+                    class="progress-bar"
+                ></div>
+
+            </div>
+
+
+            <p
+                id="budgetMessage"
+                class="budget-message"
+            >
+                予算が設定されていません
+            </p>
+
+        </section>
+
+
+        <!-- =========================
+             Form
+        ========================== -->
+
+        <section class="form-section">
+
+            <div class="section-title-row">
+
+                <h2 id="formTitle">
+                    収支を登録
+                </h2>
+
+                <button
+                    id="cancelEditButton"
+                    class="small-button hidden"
+                    type="button"
+                >
+                    編集をキャンセル
+                </button>
+
+            </div>
+
+
+            <form id="transactionForm">
+
+
+                <!-- Type -->
+
+                <div class="type-buttons">
+
+                    <button
+                        id="expenseButton"
+                        class="type-button active"
+                        type="button"
+                    >
+                        支出
+                    </button>
+
+                    <button
+                        id="incomeButton"
+                        class="type-button"
+                        type="button"
+                    >
+                        収入
+                    </button>
+
+                </div>
+
+
+                <!-- Amount -->
+
+                <div class="form-item">
+
+                    <label for="amount">
+                        金額
+                    </label>
+
+                    <input
+                        id="amount"
+                        type="number"
+                        min="1"
+                        step="1"
+                        placeholder="例：1200"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- Category -->
+
+                <div class="form-item">
+
+                    <label for="category">
+                        カテゴリ
+                    </label>
+
+                    <select
+                        id="category"
+                        required
+                    >
+
+                        <option value="">
+                            選択してください
+                        </option>
+
+                        <option value="食費">
+                            食費
+                        </option>
+
+                        <option value="交通費">
+                            交通費
+                        </option>
+
+                        <option value="日用品">
+                            日用品
+                        </option>
+
+                        <option value="娯楽">
+                            娯楽
+                        </option>
+
+                        <option value="家賃">
+                            家賃
+                        </option>
+
+                        <option value="光熱費">
+                            光熱費
+                        </option>
+
+                        <option value="通信費">
+                            通信費
+                        </option>
+
+                        <option value="給与">
+                            給与
+                        </option>
+
+                        <option value="副収入">
+                            副収入
+                        </option>
+
+                        <option value="その他">
+                            その他
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Date -->
+
+                <div class="form-item">
+
+                    <label for="date">
+                        日付
+                    </label>
+
+                    <input
+                        id="date"
+                        type="date"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- Memo -->
+
+                <div class="form-item">
+
+                    <label for="memo">
+                        メモ
+                    </label>
+
+                    <input
+                        id="memo"
+                        type="text"
+                        maxlength="100"
+                        placeholder="例：コンビニ"
+                    >
+
+                </div>
+
+
+                <button
+                    id="submitButton"
+                    class="submit-button"
+                    type="submit"
+                >
+                    登録する
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- =========================
+             Charts
+        ========================== -->
+
+        <section class="charts-section">
+
+            <div class="section-title-row">
+
+                <h2>支出分析</h2>
+
+            </div>
+
+
+            <div class="charts-grid">
+
+                <div class="chart-card">
+
+                    <h3>カテゴリ別支出</h3>
+
+                    <div class="chart-wrapper">
+
+                        <canvas id="categoryChart"></canvas>
+
+                    </div>
+
+                </div>
+
+
+                <div class="chart-card">
+
+                    <h3>月別支出</h3>
+
+                    <div class="chart-wrapper">
+
+                        <canvas id="monthlyChart"></canvas>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             History
+        ========================== -->
+
+        <section class="history-section">
+
+            <div class="section-title-row">
+
+                <h2>取引履歴</h2>
+
+                <button
+                    id="csvButton"
+                    class="small-button"
+                    type="button"
+                >
+                    CSV出力
+                </button>
+
+            </div>
+
+
+            <div class="filter-area">
+
+                <input
+                    id="searchInput"
+                    type="search"
+                    placeholder="カテゴリ・メモを検索"
+                >
+
+
+                <select id="filterType">
+
+                    <option value="all">
+                        すべて
+                    </option>
+
+                    <option value="expense">
+                        支出
+                    </option>
+
+                    <option value="income">
+                        収入
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div id="transactionContainer">
+
+                <p class="empty-message">
+                    まだ履歴がありません
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             Category Summary
+        ========================== -->
+
+        <section class="category-section">
+
+            <h2>カテゴリ別支出</h2>
+
+            <div id="categoryContainer">
+
+                <p class="empty-message">
+                    データがありません
+                </p>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+    <!-- =========================
+         Budget Modal
+    ========================== -->
+
+    <div
+        id="budgetModal"
+        class="modal hidden"
+    >
+
+        <div class="modal-content">
+
+            <h2>今月の予算</h2>
+
+            <label for="budgetInput">
+                予算金額
+            </label>
+
+            <input
+                id="budgetInput"
+                type="number"
+                min="0"
+                step="1000"
+                placeholder="例：100000"
+            >
+
+            <div class="modal-buttons">
+
+                <button
+                    id="closeModalButton"
+                    class="secondary-button"
+                    type="button"
+                >
+                    キャンセル
+                </button>
+
+                <button
+                    id="saveBudgetButton"
+                    class="submit-button"
+                    type="button"
+                >
+                    保存
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Chart.js -->
+
+    <script
+        src="https://cdn.jsdelivr.net/npm/chart.js"
+    ></script>
+
+
+    <!-- JavaScript -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
